@@ -1,14 +1,18 @@
-import { MongoClient } from "mongodb";
-import { MONGODB_URI } from "../config/process.js";
+import mongoose from "mongoose";
 
-const dbName = "library";
-const client = new MongoClient(MONGODB_URI);
-export const db = client.db(dbName);
+import { MONGO_URI } from "../config/process.js";
 
-export const connectDB = async () => {
+export const connectToDatabase = async () => {
   try {
-    await client.connect();
-    console.log("Database connected");
+    mongoose.connection.on("connected", () => {
+      console.log("Database connected");
+    });
+    mongoose.connection.on("error", (error) => {
+      console.log("Database connection failed", error);
+    });
+    await mongoose.connect(MONGO_URI, {
+      serverSelectionTimeoutMS: 5000,
+    });
   } catch (error) {
     console.log("Database connection failed", error);
   }

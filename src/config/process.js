@@ -1,13 +1,9 @@
 import dotenv from "dotenv";
-import path from "node:path";
+import path from "path";
+dotenv.config({ path: path.resolve("./src/config/.env") });
 
-dotenv.config({ path: path.resolve("./src/config/dev.env") });
+const PORT = process.env.PORT;
+const MONGO_URI = process.env.MONGO_URI;
 
-export const PORT = process.env.PORT;
-export const MONGODB_URI = process.env.MONGODB_URI;
-console.log(PORT);
+export { PORT, MONGO_URI };
 
-export default {
-  PORT,
-  MONGODB_URI,
-};
